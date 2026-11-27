@@ -11,6 +11,6 @@ if grep -rlq -e 'DO UZUPEŁNIENIA' -e 'TO BE COMPLETED' site/dist; then
   exit 1
 fi
 # _headers is Netlify-only (preview noindex); nginx sets the production headers.
-rsync -a --delete --exclude _headers site/dist/ "$HOST:/srv/podoroz/site/"
-rsync -a --delete --exclude '.env*' --exclude README.md form-relay/ "$HOST:/srv/podoroz/form-relay/"
+rsync -a --delete --exclude _headers --exclude $'Icon\r' site/dist/ "$HOST:/srv/podoroz/site/"
+rsync -a --delete --exclude '.env*' --exclude $'Icon\r' --exclude README.md form-relay/ "$HOST:/srv/podoroz/form-relay/"
 ssh "$HOST" 'sudo systemctl restart podoroz-form && systemctl is-active podoroz-form'
